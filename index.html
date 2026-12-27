@@ -742,6 +742,138 @@
     }
     .road-step h4 { font-family: 'Space Grotesk', sans-serif; font-size: 15.5px; margin-bottom: 6px; color: #f0fdf4; }
     .road-step p { font-size: 13px; color: #94a3b8; }
+    /* Subtle Cinematic Film Grain */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Live Offline AI Sandbox */
+    .sandbox-card {
+      background: rgba(5, 16, 11, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(34, 197, 94, 0.34);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: clamp(36px, 5vw, 52px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+    .sandbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      background: rgba(10, 28, 19, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+    .sandbox-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #ecfdf5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .net-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.14);
+      color: #bbf7d0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .net-toggle.offline {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+    }
+    .sandbox-body {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .prompt-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: #e2e8f0;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .prompt-btn:hover, .prompt-btn.active {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.12);
+      color: #fff;
+    }
+    .sandbox-screen {
+      background: rgba(2, 8, 6, 0.85);
+      border: 1px solid rgba(34, 197, 94, 0.22);
+      border-radius: 12px;
+      padding: 16px;
+      min-height: 158px;
+      font-size: 13.5px;
+      color: #d1fae5;
+      line-height: 1.65;
+    }
+    .sandbox-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--lime);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(34, 197, 94, 0.2);
+    }
+    @media (max-width: 780px) {
+      .sandbox-body { grid-template-columns: 1fr; }
+    }
+
+    /* Filter Tabs for Digital Footprint */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: #94a3b8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: var(--accent);
+      color: #ecfdf5;
+    }
     @media (max-width: 900px) { .roadmap { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .roadmap { grid-template-columns: 1fr; } }
   </style>
@@ -761,8 +893,9 @@
   <div class="cursor-dot" id="cursor-dot"></div>
   <div class="cursor-ring" id="cursor-ring"></div>
 
-  <!-- WebGL 3D Canvas & Vignette -->
+  <!-- WebGL 3D Canvas, Grain & Vignette -->
   <div id="webgl-bg"></div>
+  <div class="grain"></div>
   <div class="vignette"></div>
 
   <div class="container">
@@ -775,7 +908,7 @@
         <button class="cmd-trigger" id="cmd-open-btn" type="button" aria-label="Open Command Palette">Search · Ctrl+K</button>
         <div class="status-pill">
           <span class="pulse-dot"></span>
-          <span>BUILDING PORAVERSE · DHAKA, BD</span>
+          <span id="dhaka-clock">DHAKA, BD · --:--:--</span>
         </div>
       </div>
     </header>
@@ -846,7 +979,32 @@
       </div>
     </section>
 
-    <h2 class="section-title reveal"><span>02 //</span> Interactive Cyber Terminal</h2>
+    <h2 class="section-title reveal"><span>02 //</span> Try Poraverse Offline AI <span style="font-size:11px;color:var(--lime);">[LIVE DEMO]</span></h2>
+    <section class="sandbox-card reveal" aria-label="Interactive Offline AI Demo">
+      <div class="sandbox-top">
+        <div class="sandbox-title">
+          <span class="pulse-dot"></span>
+          <span>PORAVERSE EDGE-AI SANDBOX</span>
+        </div>
+        <button type="button" class="net-toggle" id="net-toggle">● NETWORK: ONLINE</button>
+      </div>
+      <div class="sandbox-body">
+        <div>
+          <button type="button" class="prompt-btn active" data-demo="ai">How does Offline AI help rural students?</button>
+          <button type="button" class="prompt-btn" data-demo="market">How does Zero-Middleman resale cut prices?</button>
+          <button type="button" class="prompt-btn" data-demo="focus">Why build a distraction-free study feed?</button>
+        </div>
+        <div class="sandbox-screen">
+          <div class="sandbox-meta">
+            <span id="sandbox-mode">MODE: CLOUD + EDGE HYBRID</span>
+            <span id="sandbox-latency">LATENCY: 24ms · 0 KB USED</span>
+          </div>
+          <div id="sandbox-text">Click a question on the left or toggle NETWORK to OFFLINE to see Poraverse Edge-AI respond locally.</div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title reveal"><span>03 //</span> Interactive Cyber Terminal</h2>
     <section class="terminal-card reveal" aria-label="Interactive Terminal">
       <div class="term-header">
         <div class="term-dots"><i></i><i></i><i></i></div>
@@ -870,7 +1028,7 @@
       </div>
     </section>
 
-    <h2 class="section-title reveal"><span>03 //</span> Build in Public Roadmap</h2>
+    <h2 class="section-title reveal"><span>04 //</span> Build in Public Roadmap</h2>
     <section class="roadmap reveal-group">
       <div class="road-step">
         <div class="road-q">2026 Q2 · DONE</div>
@@ -894,21 +1052,27 @@
       </div>
     </section>
 
-    <h2 class="section-title reveal"><span>04 //</span> Verified Digital Footprint</h2>
+    <h2 class="section-title reveal"><span>05 //</span> Verified Digital Footprint</h2>
     <section class="links-panel reveal">
-      <div class="links-grid">
-        <a class="link-chip" href="https://www.linkedin.com/company/poraverse/" target="_blank" rel="noopener noreferrer">Poraverse on LinkedIn <span>&nearr;</span></a>
-        <a class="link-chip" href="https://www.crunchbase.com/person/rijbi-khan" target="_blank" rel="noopener noreferrer">Crunchbase Profile <span>&nearr;</span></a>
-        <a class="link-chip" href="https://wellfound.com/u/rijbi-khan" target="_blank" rel="noopener noreferrer">Wellfound Profile <span>&nearr;</span></a>
-        <a class="link-chip" href="https://about.me/rijbikhan" target="_blank" rel="noopener noreferrer">About.me <span>&nearr;</span></a>
-        <a class="link-chip" href="https://medium.com/@rijbikhan28" target="_blank" rel="noopener noreferrer">Medium Stories <span>&nearr;</span></a>
-        <a class="link-chip" href="https://dev.to/rijbikhan" target="_blank" rel="noopener noreferrer">Dev.to Articles <span>&nearr;</span></a>
-        <a class="link-chip" href="https://hashnode.com/@rijbikhan" target="_blank" rel="noopener noreferrer">Hashnode Blog <span>&nearr;</span></a>
-        <a class="link-chip" href="https://poraverse.substack.com/" target="_blank" rel="noopener noreferrer">Substack Newsletter <span>&nearr;</span></a>
-        <a class="link-chip" href="https://www.indiehackers.com/rijbikhan" target="_blank" rel="noopener noreferrer">Indie Hackers <span>&nearr;</span></a>
-        <a class="link-chip" href="https://hackernoon.com/u/rijbikhan" target="_blank" rel="noopener noreferrer">HackerNoon <span>&nearr;</span></a>
-        <a class="link-chip" href="https://www.quora.com/profile/Rijbi-Khan-6" target="_blank" rel="noopener noreferrer">Quora Profile <span>&nearr;</span></a>
-        <a class="link-chip" href="https://youtu.be/j538zpsYCiU" target="_blank" rel="noopener noreferrer">Founder Story (YouTube) <span>&nearr;</span></a>
+      <div class="filter-tabs" role="tablist" aria-label="Filter verified links">
+        <button type="button" class="tab-btn active" data-filter="all">All (12)</button>
+        <button type="button" class="tab-btn" data-filter="startup">Startup</button>
+        <button type="button" class="tab-btn" data-filter="articles">Articles</button>
+        <button type="button" class="tab-btn" data-filter="social">Social &amp; Q&amp;A</button>
+      </div>
+      <div class="links-grid" id="links-grid">
+        <a class="link-chip" data-cat="startup" href="https://www.linkedin.com/company/poraverse/" target="_blank" rel="noopener noreferrer">Poraverse on LinkedIn <span>&nearr;</span></a>
+        <a class="link-chip" data-cat="startup" href="https://www.crunchbase.com/person/rijbi-khan" target="_blank" rel="noopener noreferrer">Crunchbase Profile <span>&nearr;</span></a>
+        <a class="link-chip" data-cat="startup" href="https://wellfound.com/u/rijbi-khan" target="_blank" rel="noopener noreferrer">Wellfound Profile <span>&nearr;</span></a>
+        <a class="link-chip" data-cat="social" href="https://about.me/rijbikhan" target="_blank" rel="noopener noreferrer">About.me <span>&nearr;</span></a>
+        <a class="link-chip" data-cat="articles" href="https://medium.com/@rijbikhan28" target="_blank" rel="noopener noreferrer">Medium Stories <span>&nearr;</span></a>
+        <a class="link-chip" data-cat="articles" href="https://dev.to/rijbikhan" target="_blank" rel="noopener noreferrer">Dev.to Articles <span>&nearr;</span></a>
+        <a class="link-chip" data-cat="articles" href="https://hashnode.com/@rijbikhan" target="_blank" rel="noopener noreferrer">Hashnode Blog <span>&nearr;</span></a>
+        <a class="link-chip" data-cat="articles" href="https://poraverse.substack.com/" target="_blank" rel="noopener noreferrer">Substack Newsletter <span>&nearr;</span></a>
+        <a class="link-chip" data-cat="startup" href="https://www.indiehackers.com/rijbikhan" target="_blank" rel="noopener noreferrer">Indie Hackers <span>&nearr;</span></a>
+        <a class="link-chip" data-cat="articles" href="https://hackernoon.com/u/rijbikhan" target="_blank" rel="noopener noreferrer">HackerNoon <span>&nearr;</span></a>
+        <a class="link-chip" data-cat="social" href="https://www.quora.com/profile/Rijbi-Khan-6" target="_blank" rel="noopener noreferrer">Quora Profile <span>&nearr;</span></a>
+        <a class="link-chip" data-cat="social" href="https://youtu.be/j538zpsYCiU" target="_blank" rel="noopener noreferrer">Founder Story (YouTube) <span>&nearr;</span></a>
       </div>
     </section>
 
@@ -1308,6 +1472,75 @@
     }
     document.querySelectorAll('.term-chip').forEach((chip) => {
       chip.addEventListener('click', () => runTermCmd(chip.dataset.cmd));
+    });
+
+    // 11. Live Dhaka Clock (GMT+6)
+    const clockEl = document.getElementById('dhaka-clock');
+    function updateClock() {
+      if (!clockEl) return;
+      const t = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Dhaka', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).format(new Date());
+      clockEl.textContent = `DHAKA, BD · ${t}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 12. Interactive Offline AI Sandbox Demo
+    const netBtn = document.getElementById('net-toggle');
+    const modeEl = document.getElementById('sandbox-mode');
+    const latEl = document.getElementById('sandbox-latency');
+    const textEl = document.getElementById('sandbox-text');
+    let isOffline = false;
+    let streamTimer = null;
+
+    const demoReplies = {
+      ai: 'Poraverse AI compresses core tutoring intelligence for edge devices—so students in rural Bangladesh, Nepal, Pakistan, India, Sri Lanka, and Myanmar can ask questions, review notes, and get explanations 24/7 even with 0 KB mobile data.',
+      market: 'Traditional supply chains inflate textbook and study-kit prices with broker margins. Poraverse connects students directly in a zero-middleman marketplace with built-in resale—cutting costs drastically while keeping materials reusable.',
+      focus: 'Mainstream feeds are built to maximize ad time via dopamine loops. Poraverse replaces algorithmic noise with an intent-first study feed and Quora-style Q&A where seniors mentor juniors directly.'
+    };
+
+    function streamAnswer(key) {
+      if (!textEl) return;
+      clearInterval(streamTimer);
+      const msg = demoReplies[key] || demoReplies.ai;
+      textEl.textContent = '';
+      if (modeEl) modeEl.textContent = isOffline ? 'MODE: LOCAL EDGE AI (OFFLINE)' : 'MODE: CLOUD + EDGE HYBRID';
+      if (latEl) latEl.textContent = isOffline ? 'LATENCY: 4ms · 0 KB DATA' : 'LATENCY: 24ms · SYNCED';
+      let i = 0;
+      streamTimer = setInterval(() => {
+        textEl.textContent += msg[i++];
+        if (i >= msg.length) clearInterval(streamTimer);
+      }, 12);
+    }
+
+    if (netBtn) {
+      netBtn.addEventListener('click', () => {
+        isOffline = !isOffline;
+        netBtn.classList.toggle('offline', isOffline);
+        netBtn.textContent = isOffline ? '○ NETWORK: OFFLINE (EDGE AI)' : '● NETWORK: ONLINE';
+        const activeBtn = document.querySelector('.prompt-btn.active');
+        streamAnswer(activeBtn ? activeBtn.dataset.demo : 'ai');
+      });
+    }
+    document.querySelectorAll('.prompt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.prompt-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        streamAnswer(btn.dataset.demo);
+      });
+    });
+
+    // 13. Digital Footprint Filter Tabs
+    document.querySelectorAll('.tab-btn').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        document.querySelectorAll('#links-grid .link-chip').forEach((chip) => {
+          chip.style.display = (filter === 'all' || chip.dataset.cat === filter) ? 'flex' : 'none';
+        });
+      });
     });
   </script>
 </body>
