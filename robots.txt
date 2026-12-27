@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rijbi-khan.github.io/sitemap.xml
