@@ -13,6 +13,12 @@
   <meta property="og:title" content="Rijbi Khan — Founder &amp; CEO of Poraverse | Cyber Security Researcher" />
   <meta property="og:description" content="Founder &amp; CEO at Poraverse. Building distraction-free learning, zero-middleman commerce, and offline-capable AI." />
   <meta property="og:url" content="https://rijbi-khan.github.io/" />
+  <meta property="og:image" content="https://rijbi-khan.github.io/assets/rijbi-khan.jpg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Entity SEO JSON-LD -->
   <script type="application/ld+json">
@@ -27,6 +33,7 @@
         "jobTitle": "Founder & CEO",
         "description": "Rijbi Khan is a Bangladeshi Computer Science & Engineering (CSE) graduate, Cyber Security Researcher, Penetration Tester, and the Founder & CEO of Poraverse.",
         "url": "https://rijbi-khan.github.io/",
+        "image": "https://rijbi-khan.github.io/assets/rijbi-khan.jpg",
         "alumniOf": {
           "@type": "CollegeOrUniversity",
           "name": "Dhaka International University"
@@ -58,140 +65,488 @@
 
   <style>
     :root {
-      --bg: #05130c;
-      --card: #0a1f15;
-      --border: #16402b;
+      --bg: #020806;
+      --glass: rgba(10, 28, 19, 0.55);
+      --border: rgba(34, 197, 94, 0.18);
       --accent: #22c55e;
-      --accent-soft: #84cc16;
+      --lime: #84cc16;
       --text: #f0fdf4;
-      --muted: #9ca3af;
+      --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top right, #0d2b1d 0%, var(--bg) 60%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding: 40px 20px;
+      overflow-x: hidden;
     }
-    .container { max-width: 860px; margin: 0 auto; }
-    .hero {
-      background: var(--card);
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .aurora {
+      position: fixed;
+      width: 55vw;
+      height: 55vw;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.16;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatAurora 16s ease-in-out infinite alternate;
+    }
+    .aurora-1 { background: #10b981; top: -15%; right: -10%; }
+    .aurora-2 { background: #84cc16; bottom: -20%; left: -15%; animation-delay: -8s; }
+    @keyframes floatAurora {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-40px, 30px) scale(1.12); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 42px;
+      padding: 12px 18px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px;
-      margin-bottom: 24px;
+      border-radius: 14px;
     }
-    .badge {
-      display: inline-block;
-      background: rgba(34, 197, 94, 0.14);
-      color: var(--accent-soft);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-mini img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+    }
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #bbf7d0;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.3); }
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 14px;
+      color: var(--lime);
+      background: rgba(132, 204, 22, 0.1);
+      border: 1px solid rgba(132, 204, 22, 0.3);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
     }
-    h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; }
-    .subtitle { font-size: 17px; color: #bbf7d0; margin-bottom: 16px; }
-    .bio { color: #d1d5db; font-size: 15px; margin-bottom: 22px; }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(38px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -1.5px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 30%, #86efac 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 17px;
+      color: #a7f3d0;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .hero-bio {
+      color: #cbd5e1;
+      font-size: 15.5px;
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
-      transition: opacity 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
-    .btn-primary { background: var(--accent); color: #052e16; }
-    .btn-outline { border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.03); }
-    .btn:hover { opacity: 0.9; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 24px; }
-    .card {
-      background: var(--card);
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--lime));
+      color: #032010;
+      box-shadow: 0 8px 25px rgba(34, 197, 94, 0.28);
+    }
+    .btn-glass {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
+      color: var(--text);
     }
-    h2 { font-size: 18px; color: var(--accent-soft); margin-bottom: 12px; }
-    .card p { font-size: 14px; color: #d1d5db; }
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    .btn-glass:hover { border-color: var(--accent); }
+
+    /* 3D Tilt Portrait Card */
+    .tilt-wrap { perspective: 1000px; }
+    .portrait-card {
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 22px;
+      padding: 16px;
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .portrait-card img {
+      width: 100%;
+      aspect-ratio: 4/4.6;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+    .float-tag {
+      position: absolute;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(2, 8, 6, 0.85);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
+      backdrop-filter: blur(10px);
+      transform: translateZ(35px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+    }
+    .tag-top { top: 28px; left: -14px; }
+    .tag-bottom { bottom: 28px; right: -14px; color: var(--lime); }
+
+    /* Bento Grid 2.0 */
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
-    .link-item {
-      display: block;
-      padding: 10px 14px;
-      background: rgba(255,255,255,0.02);
+    .section-title span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 42px;
+    }
+    .bento-card {
+      position: relative;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      color: #dcfce7;
+      border-radius: 16px;
+      padding: 24px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(350px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 197, 94, 0.14), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .bento-card:hover::before { opacity: 1; }
+    .bento-icon {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--lime);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .bento-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: #ecfdf5;
+    }
+    .bento-card p { font-size: 14px; color: #94a3b8; }
+
+    /* Links Hub */
+    .links-panel {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .link-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(34, 197, 94, 0.15);
+      border-radius: 10px;
+      color: #e2e8f0;
       text-decoration: none;
       font-size: 13.5px;
+      transition: all 0.2s;
     }
-    .link-item:hover { border-color: var(--accent); background: rgba(34, 197, 94, 0.08); }
-    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+    .link-chip:hover {
+      border-color: var(--accent);
+      background: rgba(34, 197, 94, 0.1);
+      color: #ffffff;
+      transform: translateX(3px);
+    }
+    .link-chip span { color: var(--accent); font-size: 12px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 40px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+      .bento { grid-template-columns: 1fr; }
+      .tag-top { left: 10px; }
+      .tag-bottom { right: 10px; }
+    }
   </style>
 </head>
 <body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
+
   <div class="container">
+    <header class="topbar">
+      <a class="brand-mini" href="https://poraverse.com/" target="_blank" rel="noopener noreferrer">
+        <img src="assets/poraverse-logo.jpg" alt="Poraverse Logo" />
+        <span>Rijbi Khan</span>
+      </a>
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>BUILDING PORAVERSE · DHAKA, BD</span>
+      </div>
+    </header>
+
     <section class="hero">
-      <span class="badge">Founder &amp; CEO · Cyber Security Researcher</span>
-      <h1>Rijbi Khan</h1>
-      <p class="subtitle">Founder &amp; CEO at Poraverse &nbsp;|&nbsp; Penetration Tester &amp; CTF Player &nbsp;|&nbsp; CSE, Dhaka International University</p>
-      <p class="bio">
-        I am <strong>Rijbi Khan</strong>, a Computer Science &amp; Engineering (CSE) graduate and Cyber Security Researcher from Dhaka, Bangladesh.
-        I stepped away from a conventional 9-to-5 career path to build <strong>Poraverse</strong>—an intent-first, distraction-free AI ecosystem
-        designed for students and emerging markets across South Asia.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://poraverse.com/" target="_blank" rel="noopener noreferrer">Visit Poraverse</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/rijbikhan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="btn btn-outline" href="https://github.com/Rijbi-Khan" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="btn btn-outline" href="mailto:info@poraverse.com">Contact</a>
+      <div>
+        <div class="hero-badge">// FOUNDER &amp; CEO · CYBER SECURITY RESEARCHER</div>
+        <h1>Rijbi Khan</h1>
+        <p class="hero-sub">Founder &amp; CEO at Poraverse &nbsp;|&nbsp; Penetration Tester &amp; CTF Player &nbsp;|&nbsp; CSE, Dhaka International University</p>
+        <p class="hero-bio">
+          I am <strong>Rijbi Khan</strong>, a Computer Science &amp; Engineering (CSE) graduate and Cyber Security Researcher from Dhaka, Bangladesh.
+          I walked away from a conventional 9-to-5 career path to build <strong>Poraverse</strong>—an intent-first, distraction-free AI ecosystem
+          designed for students and emerging markets across South Asia.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://poraverse.com/" target="_blank" rel="noopener noreferrer">Explore Poraverse &rarr;</a>
+          <a class="btn btn-glass" href="https://www.linkedin.com/in/rijbikhan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-glass" href="https://github.com/Rijbi-Khan" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-glass" href="mailto:info@poraverse.com">Email</a>
+        </div>
+      </div>
+
+      <div class="tilt-wrap">
+        <div class="portrait-card" id="portrait-card">
+          <img src="assets/rijbi-khan.jpg" alt="Rijbi Khan — Founder & CEO of Poraverse" />
+          <div class="float-tag tag-top">Founder &amp; CEO @Poraverse</div>
+          <div class="float-tag tag-bottom">Cyber Security &amp; AI</div>
+        </div>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h2>Distraction-Free Learning</h2>
+    <h2 class="section-title"><span>01 //</span> What Poraverse Is Building</h2>
+    <section class="bento">
+      <div class="bento-card">
+        <span class="bento-icon">[ 01 · FOCUS ]</span>
+        <h3>Distraction-Free Learning</h3>
         <p>A zero-noise community feed and Quora-style Q&amp;A where students learn from seniors and professionals without algorithmic dopamine traps.</p>
       </div>
-      <div class="card">
-        <h2>Zero-Middleman Marketplace</h2>
+      <div class="bento-card">
+        <span class="bento-icon">[ 02 · COMMERCE ]</span>
+        <h3>Zero-Middleman Marketplace</h3>
         <p>Direct student-to-student marketplace with built-in educational material resale so textbooks and study kits stay reusable and affordable.</p>
       </div>
-      <div class="card">
-        <h2>24/7 Offline-Capable AI</h2>
+      <div class="bento-card">
+        <span class="bento-icon">[ 03 · EDGE AI ]</span>
+        <h3>24/7 Offline-Capable AI</h3>
         <p>Poraverse AI is engineered to work even without mobile data or continuous electricity, bringing personalized AI tutoring everywhere.</p>
       </div>
     </section>
 
-    <section class="card">
-      <h2>Official Profiles &amp; Articles</h2>
+    <h2 class="section-title"><span>02 //</span> Verified Digital Footprint</h2>
+    <section class="links-panel">
       <div class="links-grid">
-        <a class="link-item" href="https://www.linkedin.com/company/poraverse/" target="_blank" rel="noopener noreferrer">Poraverse on LinkedIn</a>
-        <a class="link-item" href="https://www.crunchbase.com/person/rijbi-khan" target="_blank" rel="noopener noreferrer">Crunchbase Profile</a>
-        <a class="link-item" href="https://wellfound.com/u/rijbi-khan" target="_blank" rel="noopener noreferrer">Wellfound Profile</a>
-        <a class="link-item" href="https://about.me/rijbikhan" target="_blank" rel="noopener noreferrer">About.me</a>
-        <a class="link-item" href="https://medium.com/@rijbikhan28" target="_blank" rel="noopener noreferrer">Medium Stories</a>
-        <a class="link-item" href="https://dev.to/rijbikhan" target="_blank" rel="noopener noreferrer">Dev.to Articles</a>
-        <a class="link-item" href="https://hashnode.com/@rijbikhan" target="_blank" rel="noopener noreferrer">Hashnode Blog</a>
-        <a class="link-item" href="https://poraverse.substack.com/" target="_blank" rel="noopener noreferrer">Substack Newsletter</a>
-        <a class="link-item" href="https://www.indiehackers.com/rijbikhan" target="_blank" rel="noopener noreferrer">Indie Hackers</a>
-        <a class="link-item" href="https://hackernoon.com/u/rijbikhan" target="_blank" rel="noopener noreferrer">HackerNoon</a>
-        <a class="link-item" href="https://www.quora.com/profile/Rijbi-Khan-6" target="_blank" rel="noopener noreferrer">Quora Profile</a>
-        <a class="link-item" href="https://youtu.be/j538zpsYCiU" target="_blank" rel="noopener noreferrer">Founder Story (YouTube)</a>
+        <a class="link-chip" href="https://www.linkedin.com/company/poraverse/" target="_blank" rel="noopener noreferrer">Poraverse on LinkedIn <span>&nearr;</span></a>
+        <a class="link-chip" href="https://www.crunchbase.com/person/rijbi-khan" target="_blank" rel="noopener noreferrer">Crunchbase Profile <span>&nearr;</span></a>
+        <a class="link-chip" href="https://wellfound.com/u/rijbi-khan" target="_blank" rel="noopener noreferrer">Wellfound Profile <span>&nearr;</span></a>
+        <a class="link-chip" href="https://about.me/rijbikhan" target="_blank" rel="noopener noreferrer">About.me <span>&nearr;</span></a>
+        <a class="link-chip" href="https://medium.com/@rijbikhan28" target="_blank" rel="noopener noreferrer">Medium Stories <span>&nearr;</span></a>
+        <a class="link-chip" href="https://dev.to/rijbikhan" target="_blank" rel="noopener noreferrer">Dev.to Articles <span>&nearr;</span></a>
+        <a class="link-chip" href="https://hashnode.com/@rijbikhan" target="_blank" rel="noopener noreferrer">Hashnode Blog <span>&nearr;</span></a>
+        <a class="link-chip" href="https://poraverse.substack.com/" target="_blank" rel="noopener noreferrer">Substack Newsletter <span>&nearr;</span></a>
+        <a class="link-chip" href="https://www.indiehackers.com/rijbikhan" target="_blank" rel="noopener noreferrer">Indie Hackers <span>&nearr;</span></a>
+        <a class="link-chip" href="https://hackernoon.com/u/rijbikhan" target="_blank" rel="noopener noreferrer">HackerNoon <span>&nearr;</span></a>
+        <a class="link-chip" href="https://www.quora.com/profile/Rijbi-Khan-6" target="_blank" rel="noopener noreferrer">Quora Profile <span>&nearr;</span></a>
+        <a class="link-chip" href="https://youtu.be/j538zpsYCiU" target="_blank" rel="noopener noreferrer">Founder Story (YouTube) <span>&nearr;</span></a>
       </div>
     </section>
 
     <footer>
-      &copy; 2026 Rijbi Khan · Founder &amp; CEO, Poraverse (poraverse.com)
+      &copy; 2026–2027 RIJBI KHAN · FOUNDER &amp; CEO, PORAVERSE (PORAVERSE.COM)
     </footer>
   </div>
+
+  <script>
+    // 1. 3D Tilt Portrait Card
+    const card = document.getElementById('portrait-card');
+    if (card) {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `rotateY(${x * 16}deg) rotateX(${-y * 16}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    // 2. Bento Spotlight Glow
+    document.querySelectorAll('.bento-card').forEach((el) => {
+      el.addEventListener('mousemove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+
+    // 3. Interactive 3D Neural / Intent Constellation Canvas
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, nodes = [], mouse = { x: -9999, y: -9999 };
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    resize();
+
+    for (let i = 0; i < 65; i++) {
+      nodes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 0.8
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.55)';
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dist = Math.hypot(n.x - m.x, n.y - m.y);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(34, 197, 94, ${0.14 * (1 - dist / 130)})`;
+            ctx.stroke();
+          }
+        }
+        const md = Math.hypot(n.x - mouse.x, n.y - mouse.y);
+        if (md < 160) {
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.strokeStyle = `rgba(132, 204, 22, ${0.28 * (1 - md / 160)})`;
+          ctx.stroke();
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
 </body>
 </html>
